@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Miser sur {{ produit.nom_produit }}{% endblock %}
+
+{% block content %}
+    <h2>Miser sur {{ produit.nom_produit }}</h2>
+
+    <p><strong>Description :</strong> {{ produit.description }}</p>
+    <p><strong>Valeur estimée :</strong> {{ produit.valeur_initiale }} €</p>
+    <p><strong>Date de début :</strong> {{ enchere.date_debut }}</p>
+    <p><strong>Date de fin :</strong> {{ enchere.date_fin }}</p>
+    <p><strong>Jetons requis :</strong> {{ enchere.jeton_requis }}</p>
+
+    <hr>
+
+    {% if success %}
+        <p style="background-color: #d4edda; color: #155724; padding: 12px; border: 1px solid #c3e6cb; border-radius: 8px; margin-bottom: 15px;">
+            💸 Votre mise de {{ success }} € a été enregistrée avec succès !
+        </p>
+    {% endif %}
+
+    {% if meilleure_mise %}
+        <p><strong>💰 Meilleure mise actuelle :</strong> {{ meilleure_mise.montant }} € par {{ meilleur_nom }}</p>
+    {% else %}
+        <p><em>Aucune mise enregistrée pour l’instant.</em></p>
+    {% endif %}
+
+    <p><strong>Vos jetons :</strong> {{ utilisateur.nbjetons }}</p>
+
+    {% if enchere_terminee %}
+        <p style="color: red; font-weight: bold;">⛔ Cette enchère est terminée.</p>
+        {% if nom_gagnant %}
+            <p><strong>🏆 Gagnant :</strong> {{ nom_gagnant }} avec {{ montant_gagnant }} €</p>
+        {% endif %}
+    {% else %}
+        <form method="POST">
+            <label for="montant">💶 Votre proposition (€) :</label>
+            <input type="number" name="montant" min="0" step="0.01" required>
+            <button type="submit">Miser</button>
+        </form>
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('afficher_encheres') }}"><button>⬅ Retour aux enchères</button></a>
+{% endblock %}

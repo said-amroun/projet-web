@@ -38,7 +38,7 @@ class Enchere(db.Model):
     date_fin = db.Column(db.Date)
     id_produit = db.Column(db.Integer, db.ForeignKey('produit.id_produit'), nullable=False)
     jeton_requis = db.Column(db.Integer)
-
+   
     prix_proposes = db.relationship('PrixPropose', backref='enchere', lazy=True)
 
 
@@ -49,3 +49,17 @@ class PrixPropose(db.Model):
     id_utilisateur = db.Column(db.Integer, db.ForeignKey('utilisateur.id_utilisateur'), nullable=False)
     id_enchere = db.Column(db.Integer, db.ForeignKey('enchere.id_enchere'), nullable=False)
     date_heure_proposition = db.Column(db.String(50))
+
+class Favori(db.Model):
+    __tablename__ = 'favori'
+    id_favori = db.Column(db.Integer, primary_key=True)
+    id_utilisateur = db.Column(db.Integer, db.ForeignKey('utilisateur.id_utilisateur'), nullable=False)
+    id_enchere = db.Column(db.Integer, db.ForeignKey('enchere.id_enchere'), nullable=False)
+
+class AchatJeton(db.Model):
+    __tablename__ = 'achat_jeton'
+    id_achat = db.Column(db.Integer, primary_key=True)
+    id_utilisateur = db.Column(db.Integer, db.ForeignKey('utilisateur.id_utilisateur'), nullable=False)
+    nb_jetons = db.Column(db.Integer)
+    prix_total = db.Column(db.Integer)
+    date_achat = db.Column(db.String(50))  # ou db.DateTime si tu préfères

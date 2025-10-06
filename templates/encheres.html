@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Liste des enchères{% endblock %}
+
+{% block content %}
+    <h2>🛒 Enchères disponibles</h2>
+
+    <!-- Menu de filtre -->
+    <form method="get" style="margin-bottom: 20px;">
+        <label for="filtre"><strong>Filtrer :</strong></label>
+        <select name="filtre" onchange="this.form.submit()" style="margin-left: 10px;">
+            <option value="toutes" {% if filtre == 'toutes' %}selected{% endif %}>Toutes</option>
+            <option value="actives" {% if filtre == 'actives' %}selected{% endif %}>En cours</option>
+            <option value="terminees" {% if filtre == 'terminees' %}selected{% endif %}>Terminées</option>
+        </select>
+    </form>
+
+    <!-- Grille des enchères -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+        {% for enchere in encheres %}
+            <div style="background: white; border-radius: 8px; padding: 15px; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+                <h3>{{ enchere.nom_produit }}</h3>
+                <p style="font-size: 14px; color: #666;">{{ enchere.description }}</p>
+                <p><strong>Valeur estimée :</strong> {{ enchere.valeur_initiale }} €</p>
+                <p><strong>Fin :</strong> {{ enchere.date_fin }}</p>
+                <p><strong>Jetons requis :</strong> {{ enchere.jeton_requis }}</p>
+
+                {% if enchere.terminee %}
+                    <p style="color: red;"><strong>⛔ Enchère terminée</strong></p>
+                    {% if enchere.gagnant %}
+                        <p>🏆 Gagnant : <strong>{{ enchere.gagnant }}</strong> avec {{ enchere.meilleure_mise }} €</p>
+                    {% else %}
+                        <p><em>Aucun gagnant</em></p>
+                    {% endif %}
+                {% else %}
+                    <p style="color: green;"><strong>✅ Enchère en cours</strong></p>
+                    <a href="{{ url_for('miser', enchere_id=enchere.id_enchere) }}">
+                        <button style="width: 100%; padding: 8px;">🔗 Voir ou miser</button>
+                    </a>
+                {% endif %}
+
+                <hr>
+
+                {% if enchere.est_favori %}
+                    <span style="color: goldenrod;">⭐ Suivie</span>
+                {% else %}
+                    <a href="{{ url_for('ajouter_favori', enchere_id=enchere.id_enchere) }}">❤️ Ajouter aux favoris</a>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

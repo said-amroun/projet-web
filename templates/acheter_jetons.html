@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Acheter des jetons{% endblock %}
+
+{% block content %}
+    <h2>💎 Acheter des jetons</h2>
+
+    <p>Jetons actuels : <strong>{{ utilisateur.nbjetons }}</strong></p>
+
+    {% if message %}
+        <p style="color: green;"><strong>{{ message }}</strong></p>
+    {% endif %}
+
+    <form method="POST">
+        <label for="pack_id">Choisir un pack :</label>
+        <select name="pack_id" id="pack_id" required>
+            {% for pack in packs %}
+                <option value="{{ pack.id_pack }}">{{ pack.nbjeton }} jetons – {{ pack.prix }} €</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Acheter</button>
+    </form>
+{% endblock %}

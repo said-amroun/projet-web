@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Classement des enchérisseurs</title>
+</head>
+<body>
+    <h2>🏆 Classement des meilleurs enchérisseurs</h2>
+
+    {% if resultats %}
+        <ol>
+            {% for nom, total in resultats %}
+                <li><strong>{{ nom }}</strong> — {{ total }} € misés</li>
+            {% endfor %}
+        </ol>
+    {% else %}
+        <p>Aucune mise encore effectuée.</p>
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('dashboard') }}">⬅ Retour au dashboard</a>
+</body>
+</html>

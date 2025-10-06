@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Mes mises{% endblock %}
+
+{% block content %}
+    <h2>📈 Mes mises</h2>
+
+    {% if mises %}
+        <table style="width:100%; border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th style="border-bottom: 2px solid #ccc; text-align:left; padding: 10px;">Produit</th>
+                    <th style="border-bottom: 2px solid #ccc; text-align:left; padding: 10px;">Montant</th>
+                    <th style="border-bottom: 2px solid #ccc; text-align:left; padding: 10px;">Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for mise in mises %}
+                    <tr>
+                        <td style="padding: 10px;">{{ mise.nom_produit }}</td>
+                        <td style="padding: 10px;">{{ mise.montant }} €</td>
+                        <td style="padding: 10px;">{{ mise.date_heure_proposition }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p><em>Vous n’avez pas encore fait de mises.</em></p>
+    {% endif %}
+{% endblock %}

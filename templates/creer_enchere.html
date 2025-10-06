@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Créer une enchère{% endblock %}
+
+{% block content %}
+    <h2>🛠️ Créer une nouvelle enchère</h2>
+
+    <form method="POST">
+        <label for="nom">Nom du produit :</label>
+        <input type="text" name="nom" id="nom" required>
+
+        <label for="description">Description :</label>
+        <textarea name="description" id="description" required></textarea>
+
+        <label for="valeur">Valeur estimée (€) :</label>
+        <input type="number" name="valeur" id="valeur" step="0.01" required>
+
+        <label for="date_debut">Date de début :</label>
+        <input type="date" name="date_debut" id="date_debut" required>
+
+        <label for="date_fin">Date de fin :</label>
+        <input type="date" name="date_fin" id="date_fin" required>
+
+        <label for="jetons">Jetons requis :</label>
+        <input type="number" name="jetons" id="jetons" required>
+
+        <button type="submit">Créer l'enchère</button>
+    </form>
+{% endblock %}

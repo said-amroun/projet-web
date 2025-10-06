@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Mes gains{% endblock %}
+
+{% block content %}
+    <h2>🏆 Mes gains</h2>
+
+    {% if gains %}
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th style="border-bottom: 2px solid #ccc; text-align: left; padding: 10px;">Produit</th>
+                    <th style="border-bottom: 2px solid #ccc; text-align: left; padding: 10px;">Montant gagné</th>
+                    <th style="border-bottom: 2px solid #ccc; text-align: left; padding: 10px;">Date de fin</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for gain in gains %}
+                    <tr>
+                        <td style="padding: 10px;">{{ gain.nom_produit }}</td>
+                        <td style="padding: 10px;">{{ gain.montant }} €</td>
+                        <td style="padding: 10px;">{{ gain.date_fin }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p><em>Vous n’avez gagné aucune enchère pour le moment.</em></p>
+    {% endif %}
+{% endblock %}

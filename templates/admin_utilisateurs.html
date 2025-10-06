@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Gérer les utilisateurs{% endblock %}
+
+{% block content %}
+    <h2>👤 Gérer les utilisateurs</h2>
+
+    <table style="width:100%; border-collapse: collapse;">
+        <thead>
+            <tr>
+                <th style="padding: 10px; border-bottom: 2px solid #ccc;">Nom</th>
+                <th style="padding: 10px; border-bottom: 2px solid #ccc;">Email</th>
+                <th style="padding: 10px; border-bottom: 2px solid #ccc;">Rôle</th>
+                <th style="padding: 10px; border-bottom: 2px solid #ccc;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for utilisateur in utilisateurs %}
+                <tr>
+                    <td style="padding: 10px;">{{ utilisateur.nom }}</td>
+                    <td style="padding: 10px;">{{ utilisateur.email }}</td>
+                    <td style="padding: 10px;">{{ utilisateur.role }}</td>
+                    <td style="padding: 10px;">
+                        {% if utilisateur.id_utilisateur != session['utilisateur_id'] %}
+                        <form method="POST" style="display:inline;">
+                            <input type="hidden" name="user_id" value="{{ utilisateur.id_utilisateur }}">
+                            <button type="submit">
+                                {% if utilisateur.role == 'admin' %}
+                                    Rétrograder en client
+                                {% else %}
+                                    Promouvoir en admin
+                                {% endif %}
+                            </button>
+                        </form>
+                        {% else %}
+                            <em>Vous</em>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

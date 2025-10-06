@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Tableau de bord{% endblock %}
+
+{% block content %}
+    <h2>🏠 Bienvenue {{ utilisateur.nom }} !</h2>
+
+    <p>Jetons disponibles : <strong>{{ utilisateur.nbjetons }}</strong></p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 20px;">
+        <a href="{{ url_for('afficher_encheres') }}"><button>🛍 Voir les enchères</button></a>
+        <a href="{{ url_for('mes_mises') }}"><button>📈 Mes mises</button></a>
+        <a href="{{ url_for('acheter_jetons') }}"><button>💎 Acheter des jetons</button></a>
+        <a href="{{ url_for('classement') }}"><button>🏅 Classement</button></a>
+        <a href="{{ url_for('mes_gains') }}"><button>🏆 Mes gains</button></a>
+        <a href="{{ url_for('mes_favoris') }}"><button>⭐ Favoris</button></a>
+    </div>
+
+    {% if utilisateur.role == 'admin' %}
+        <hr>
+        <h3>⚙️ Espace administrateur</h3>
+        <div style="display: flex; gap: 15px;">
+            <a href="{{ url_for('creer_enchere') }}"><button>🛠️ Créer une enchère</button></a>
+            <a href="{{ url_for('liste_utilisateurs') }}"><button>👤 Gérer les utilisateurs</button></a>
+        </div>
+    {% endif %}
+{% endblock %}
